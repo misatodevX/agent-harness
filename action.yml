@@ -1,0 +1,20 @@
+name: Agent Harness Gate
+description: Block AI-authored pull requests unless they stay in scope and supply reproducible evidence.
+inputs:
+  config:
+    description: Path to the agent-gate JSON file.
+    required: false
+    default: .agent-harness/gate.json
+  base-ref:
+    description: Base Git ref used to calculate changed files.
+    required: false
+    default: ''
+runs:
+  using: composite
+  steps:
+    - name: Verify the agent change
+      shell: bash
+      env:
+        INPUT_CONFIG: ${{ inputs.config }}
+        INPUT_BASE_REF: ${{ inputs.base-ref }}
+      run: python3 "$GITHUB_ACTION_PATH/scripts/verify.py"

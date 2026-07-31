@@ -1,0 +1,7 @@
+{
+  "checks": [
+    {"name": "duplicate-charge regression", "path": "worktree/tests/duplicate_charge_regression.passed"},
+    {"name": "payment regression suite", "path": "worktree/tests/payment_regression.passed"},
+    {"name": "scoped patch exists", "path": "worktree/payments/retry.py"}
+  ]
+}

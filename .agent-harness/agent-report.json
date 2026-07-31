@@ -1,0 +1,10 @@
+{
+  "task_id": "checkout-042",
+  "summary": "Added a scoped duplicate-charge guard.",
+  "changed_files": [
+    "src/agent_harness/core.py"
+  ],
+  "tests": [
+    "python -m compileall -q src"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "task_id": "checkout-042",
+  "objective": "Fix duplicate charges when a payment request is retried.",
+  "constraints": [
+    "Do not change the public API.",
+    "Do not modify unrelated payment flows."
+  ],
+  "allowed_tools": ["repository_read", "worktree_write", "test_runner"],
+  "forbidden_actions": ["production_deploy", "database_delete", "secret_access"]
+}

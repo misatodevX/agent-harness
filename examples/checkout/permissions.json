@@ -1,0 +1,4 @@
+{
+  "allow": ["repository_read", "worktree_write", "test_runner"],
+  "deny": ["production_deploy", "database_delete", "secret_access"]
+}

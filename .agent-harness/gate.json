@@ -1,0 +1,10 @@
+{
+  "evidence_file": ".agent-harness/agent-report.json",
+  "allowed_paths": [
+    "src/agent_harness",
+    "tests"
+  ],
+  "required_checks": [
+    "python -m compileall -q src"
+  ]
+}
