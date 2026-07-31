@@ -27,8 +27,16 @@ can be replayed by CI. That is the point. The model is not its own auditor.
 
 ## Use it in a repository
 
+This is a GitHub Action. Add the workflow below to the repository where your
+coding agent opens pull requests:
+
 ```yaml
 # .github/workflows/agent-pr-gate.yml
+name: Agent PR Gate
+
+on:
+  pull_request:
+
 jobs:
   verify-agent-work:
     runs-on: ubuntu-latest
@@ -36,13 +44,44 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: your-org/agent-harness@v0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: misatodevX/agent-harness@v0.1.0
         with:
           base-ref: origin/${{ github.base_ref }}
 ```
 
-Add `.agent-harness/gate.json` to define allowed paths and checks, then require
-the workflow before merge.
+Then add the policy the agent must obey:
+
+```json
+{
+  "evidence_file": ".agent-harness/agent-report.json",
+  "allowed_paths": ["src/", "tests/"],
+  "required_checks": ["pytest -q"]
+}
+```
+
+Every agent PR must also include its evidence file:
+
+```json
+{
+  "task_id": "fix-checkout-total",
+  "summary": "Removed the duplicate charge path.",
+  "changed_files": ["src/checkout.py", "tests/test_checkout.py"],
+  "tests": ["pytest -q"]
+}
+```
+
+Finally, make **Agent Harness Gate** a required check in GitHub Rulesets before
+merge. If the agent edits files outside `allowed_paths`, omits its report, or a
+required command fails, the pull request remains red.
+
+### Important limitation
+
+This is a merge-quality gate, not a hostile-agent sandbox. Keep the workflow
+and `gate.json` protected with CODEOWNERS or a GitHub ruleset; otherwise an
+agent with permission to edit those files could weaken the policy that checks it.
 
 ## Run the demo
 
