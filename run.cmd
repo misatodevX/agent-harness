@@ -2,6 +2,7 @@
 setlocal
 set "PROJECT_ROOT=%~dp0"
 set "PYTHONPATH=%PROJECT_ROOT%src"
+cd /d "%PROJECT_ROOT%"
 
 if "%~1"=="" (
   set "HARNESS_ARGS=run --task examples\checkout"
